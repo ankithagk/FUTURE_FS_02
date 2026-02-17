@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CRM Lead Management System</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <!-- Alert Messages -->
+    <div id="alert" class="alert"></div>
+
+    <!-- Navigation -->
+    <nav id="navbar" style="display: none;">
+        <div class="logo">CRM Lead Manager</div>
+        <div class="nav-links">
+            <a href="#" id="homeLink">Dashboard</a>
+            <span id="userEmail" style="color: #9ca3af;"></span>
+            <button id="logoutBtn">Logout</button>
+        </div>
+    </nav>
+
+    <!-- Login Page -->
+    <div id="loginPage" class="page active">
+        <div class="login-container">
+            <div class="login-box">
+                <h1 id="loginHeader">Admin Login</h1>
+                <p class="subtitle">CRM Lead Management System</p>
+
+                <form id="loginForm">
+                    <div id="nameGroup" class="form-group hidden">
+                        <label for="name">Full Name</label>
+                        <input type="text" id="name" name="name" placeholder="Enter your full name">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email">Email Address</label>
+                        <input type="email" id="email" name="email" placeholder="Enter your email" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="password">Password</label>
+                        <input type="password" id="password" name="password" placeholder="Enter your password" required>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary" id="submitBtn">Login</button>
+
+                    <div class="footer-text">
+                        <span id="toggleRegisterText">Don't have an account? 
+                            <a href="#" id="toggleRegister">Create one</a>
+                        </span>
+                        <span id="toggleLoginText" class="hidden">Already have an account? 
+                            <a href="#" id="toggleLoginMode">Login</a>
+                        </span>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Leads Dashboard Page -->
+    <div id="leadsPage" class="page">
+        <div class="container">
+            <div class="card">
+                <div class="card-header">
+                    <h1>Leads Dashboard</h1>
+                    <button id="createLeadBtn" class="btn btn-primary">+ Add New Lead</button>
+                </div>
+
+                <!-- Filters and Search -->
+                <div style="display: grid; grid-template-columns: 1fr 1fr 1fr 1fr; gap: 1rem; margin-bottom: 1.5rem;">
+                    <div class="form-group">
+                        <input type="text" id="searchLeads" placeholder="Search by name, email, or phone..." style="border: 1px solid var(--border-color); padding: 0.75rem; border-radius: 0.375rem;">
+                    </div>
+                    <div class="form-group">
+                        <select id="filterStatus" style="border: 1px solid var(--border-color); padding: 0.75rem; border-radius: 0.375rem;">
+                            <option value="">All Status</option>
+                            <option value="new">New</option>
+                            <option value="contacted">Contacted</option>
+                            <option value="in-progress">In Progress</option>
+                            <option value="converted">Converted</option>
+                            <option value="lost">Lost</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <select id="filterSource" style="border: 1px solid var(--border-color); padding: 0.75rem; border-radius: 0.375rem;">
+                            <option value="">All Sources</option>
+                            <option value="website">Website</option>
+                            <option value="phone">Phone</option>
+                            <option value="email">Email</option>
+                            <option value="referral">Referral</option>
+                            <option value="social-media">Social Media</option>
+                        </select>
+                    </div>
+                    <button class="btn btn-secondary" onclick="loadLeads()" style="width: fit-content;">Refresh</button>
+                </div>
+
+                <!-- Leads Table -->
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Name</th>
+                                <th>Email</th>
+                                <th>Phone</th>
+                                <th>Source</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="leadsTable">
+                            <tr>
+                                <td colspan="6" class="text-center text-muted" style="padding: 2rem;">
+                                    Loading leads...
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Lead Form Modal -->
+    <div id="leadFormModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Add New Lead</h2>
+                <button class="modal-close">&times;</button>
+            </div>
+
+            <form id="leadForm">
+                <div class="form-group">
+                    <label for="leadName">Full Name *</label>
+                    <input type="text" id="leadName" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="leadEmail">Email Address *</label>
+                    <input type="email" id="leadEmail" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="leadPhone">Phone Number *</label>
+                    <input type="tel" id="leadPhone" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="leadSource">Lead Source *</label>
+                    <select id="leadSource" required>
+                        <option value="">Select source...</option>
+                        <option value="website">Website</option>
+                        <option value="phone">Phone</option>
+                        <option value="email">Email</option>
+                        <option value="referral">Referral</option>
+                        <option value="social-media">Social Media</option>
+                        <option value="other">Other</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="leadCompany">Company</label>
+                    <input type="text" id="leadCompany">
+                </div>
+
+                <div class="form-group">
+                    <label for="leadBudget">Budget</label>
+                    <input type="number" id="leadBudget" placeholder="0.00">
+                </div>
+
+                <div class="form-group">
+                    <label for="leadMessage">Message/Notes</label>
+                    <textarea id="leadMessage"></textarea>
+                </div>
+
+                <div style="display: flex; gap: 1rem;">
+                    <button type="submit" class="btn btn-primary" style="flex: 1;">Create Lead</button>
+                    <button type="button" class="btn btn-secondary" style="flex: 1;" onclick="closeModal('leadFormModal')">Cancel</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Lead Detail Modal -->
+    <div id="leadDetailModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Lead Details</h2>
+                <button class="modal-close">&times;</button>
+            </div>
+
+            <div id="leadDetail">
+                <!-- Lead details will be rendered here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Add Note Modal -->
+    <div id="noteFormModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Add Note</h2>
+                <button class="modal-close">&times;</button>
+            </div>
+
+            <form id="noteForm">
+                <div class="form-group">
+                    <label for="noteContent">Note Content *</label>
+                    <textarea id="noteContent" required style="min-height: 120px;"></textarea>
+                </div>
+
+                <div style="display: flex; gap: 1rem;">
+                    <button type="submit" class="btn btn-primary" style="flex: 1;">Add Note</button>
+                    <button type="button" class="btn btn-secondary" style="flex: 1;" onclick="closeModal('noteFormModal')">Cancel</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Add Follow-up Modal -->
+    <div id="followupFormModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Add Follow-up</h2>
+                <button class="modal-close">&times;</button>
+            </div>
+
+            <form id="followupForm">
+                <div class="form-group">
+                    <label for="followupDate">Follow-up Date *</label>
+                    <input type="datetime-local" id="followupDate" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="followupDescription">Description *</label>
+                    <textarea id="followupDescription" required style="min-height: 100px;"></textarea>
+                </div>
+
+                <div style="display: flex; gap: 1rem;">
+                    <button type="submit" class="btn btn-primary" style="flex: 1;">Add Follow-up</button>
+                    <button type="button" class="btn btn-secondary" style="flex: 1;" onclick="closeModal('followupFormModal')">Cancel</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="/js/app.js"></script>
+</body>
+</html>
